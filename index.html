@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دورة Word & Excel — من الصفر للاحتراف</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f0f2f8;
+  --surface:#ffffff;
+  --card:#ffffff;
+  --border:#e2e5f0;
+  --border2:#d0d4e8;
+  --text:#1a1d2e;
+  --muted:#6b7099;
+  --muted2:#9095b8;
+  --word:#2b579a;
+  --word-light:#e8f0fc;
+  --word-mid:#c5d8f8;
+  --excel:#217346;
+  --excel-light:#e6f4ec;
+  --excel-mid:#b8e0c8;
+  --gold:#f0a500;
+  --red:#e05252;
+  --shadow:0 2px 12px rgba(0,0,0,0.07);
+  --shadow2:0 8px 32px rgba(0,0,0,0.12);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ══ SIDEBAR ══ */
+#sidebar{
+  position:fixed;right:0;top:0;
+  width:270px;height:100vh;
+  background:var(--surface);
+  border-left:1px solid var(--border);
+  z-index:100;overflow-y:auto;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow2);
+}
+
+.sb-logo{
+  padding:1.3rem 1.1rem 1rem;
+  background:linear-gradient(135deg,var(--word) 0%,#1a3a6b 100%);
+  color:#fff;
+}
+.sb-logo .app-name{font-size:1rem;font-weight:900;margin-bottom:0.15rem}
+.sb-logo .app-sub{font-size:0.72rem;opacity:0.75}
+.sb-logo .chips{display:flex;gap:0.4rem;margin-top:0.6rem;flex-wrap:wrap}
+.chip{padding:0.18rem 0.6rem;border-radius:100px;font-size:0.65rem;font-weight:700;letter-spacing:0.04em}
+.chip-w{background:rgba(255,255,255,0.18);color:#fff}
+.chip-e{background:#217346;color:#fff}
+
+nav{flex:1;padding:0.6rem 0}
+.nav-group-title{
+  padding:0.5rem 1.1rem 0.2rem;
+  font-size:0.65rem;font-weight:800;
+  letter-spacing:0.1em;color:var(--muted2);
+  text-transform:uppercase;margin-top:0.5rem;
+}
+.nav-item{
+  display:flex;align-items:center;gap:0.7rem;
+  padding:0.55rem 1.1rem;cursor:pointer;
+  transition:all 0.16s;
+  border-right:3px solid transparent;
+  font-size:0.85rem;color:var(--muted);
+}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--bg);color:var(--word);border-right-color:var(--word);font-weight:700}
+.nav-item.active.excel-active{color:var(--excel);border-right-color:var(--excel)}
+.nav-icon{font-size:0.95rem;width:18px;text-align:center;flex-shrink:0}
+.nav-badge{margin-right:auto;background:var(--word-light);color:var(--word);border-radius:100px;padding:0.1rem 0.5rem;font-size:0.65rem;font-weight:700}
+.nav-badge.excel-badge{background:var(--excel-light);color:var(--excel)}
+
+.sb-footer{padding:0.9rem 1.1rem;border-top:1px solid var(--border);font-size:0.7rem;color:var(--muted2);line-height:1.7}
+
+/* ══ MAIN ══ */
+#main{margin-right:270px;min-height:100vh}
+
+/* ══ PAGES ══ */
+.page{display:none;padding:2rem;max-width:860px;margin:0 auto;animation:fadeUp 0.3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:1.8rem}
+.ph-breadcrumb{font-size:0.75rem;color:var(--muted);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.ph-breadcrumb span{color:var(--muted2)}
+.page-title{font-family:'Amiri',serif;font-size:1.9rem;font-weight:700;margin-bottom:0.3rem;line-height:1.3}
+.page-subtitle{color:var(--muted);font-size:0.92rem;line-height:1.7}
+.title-line{width:48px;height:4px;border-radius:2px;margin-top:0.8rem}
+.line-word{background:var(--word)}
+.line-excel{background:var(--excel)}
+
+/* LESSON CARD */
+.lesson-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  margin-bottom:1.2rem;
+  box-shadow:var(--shadow);
+}
+.lc-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.2rem;cursor:pointer;
+  transition:background 0.16s;gap:1rem;
+  user-select:none;
+}
+.lc-header:hover{background:var(--bg)}
+.lc-left{display:flex;align-items:center;gap:0.9rem}
+.lc-num{
+  width:34px;height:34px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;font-weight:800;flex-shrink:0;
+}
+.num-w{background:var(--word-light);color:var(--word)}
+.num-e{background:var(--excel-light);color:var(--excel)}
+.lc-title{font-size:0.95rem;font-weight:700;line-height:1.3}
+.lc-title small{display:block;font-size:0.72rem;color:var(--muted);font-weight:400;margin-top:0.1rem}
+.lc-arrow{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--bg);display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;color:var(--muted);flex-shrink:0;
+  transition:transform 0.25s,background 0.16s;
+}
+.lesson-card.open .lc-arrow{transform:rotate(180deg);background:var(--border2)}
+
+.lc-body{max-height:0;overflow:hidden;transition:max-height 0.38s ease}
+.lc-body-inner{padding:0 1.2rem 1.4rem;border-top:1px solid var(--border)}
+
+/* CONTENT ELEMENTS */
+.text-block{font-size:0.9rem;color:#444;line-height:1.9;margin:0.9rem 0}
+
+.info-box{
+  border-radius:10px;padding:0.9rem 1.1rem;
+  margin:0.8rem 0;font-size:0.88rem;line-height:1.7;
+  display:flex;gap:0.8rem;align-items:flex-start;
+}
+.info-box .ib-icon{font-size:1.1rem;flex-shrink:0;margin-top:0.05rem}
+.info-word{background:var(--word-light);border:1px solid var(--word-mid);color:#1e3a72}
+.info-excel{background:var(--excel-light);border:1px solid var(--excel-mid);color:#155228}
+.info-tip{background:#fff8e6;border:1px solid #ffe0a0;color:#7a5500}
+.info-warn{background:#fff0f0;border:1px solid #ffcccc;color:#8b2020}
+
+.steps-ol{list-style:none;margin:0.6rem 0}
+.steps-ol li{
+  display:flex;gap:0.8rem;padding:0.45rem 0;
+  border-bottom:1px solid var(--border);
+  font-size:0.88rem;color:#444;align-items:flex-start;
+  line-height:1.6;
+}
+.steps-ol li:last-child{border-bottom:none}
+.sn{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--border);color:var(--muted);
+  font-size:0.7rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:0.1rem;
+}
+.sn-w{background:var(--word-light);color:var(--word)}
+.sn-e{background:var(--excel-light);color:var(--excel)}
+
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin:0.7rem 0}
+.kv-item{background:var(--bg);border-radius:10px;padding:0.7rem 0.9rem;border:1px solid var(--border)}
+.kv-key{font-size:0.7rem;color:var(--muted);margin-bottom:0.2rem}
+.kv-val{font-size:0.88rem;font-weight:600;color:var(--text)}
+
+/* ══ VISUAL MOCKUPS ══ */
+.mockup-wrap{
+  margin:1rem 0;border-radius:12px;
+  overflow:hidden;border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.mockup-title{
+  background:var(--bg);padding:0.5rem 0.8rem;
+  font-size:0.72rem;font-weight:700;color:var(--muted);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.4rem;
+}
+.mockup-title::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--muted2)}
+
+/* Word UI mockup */
+.word-ui{background:#fff;padding:0}
+.word-ribbon{
+  background:var(--word);padding:0.3rem 0.6rem;
+  display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;
+}
+.ribbon-tab{
+  background:rgba(255,255,255,0.15);color:#fff;
+  padding:0.2rem 0.7rem;border-radius:4px;
+  font-size:0.7rem;font-weight:600;cursor:default;
+}
+.ribbon-tab.active-tab{background:#fff;color:var(--word)}
+.ribbon-tools{
+  background:#e8f0fc;padding:0.4rem 0.8rem;
+  display:flex;gap:0.5rem;align-items:center;
+  flex-wrap:wrap;border-bottom:1px solid var(--word-mid);
+}
+.rtool{
+  background:#fff;border:1px solid var(--word-mid);
+  color:var(--word);padding:0.2rem 0.6rem;border-radius:4px;
+  font-size:0.72rem;font-weight:600;cursor:default;
+  display:flex;align-items:center;gap:0.3rem;
+}
+.rtool.active-tool{background:var(--word);color:#fff}
+.word-doc{
+  background:#fff;padding:1rem 1.5rem;
+  min-height:140px;font-size:0.82rem;color:#222;line-height:1.8;
+}
+.word-title-line{font-size:1rem;font-weight:700;text-align:center;margin-bottom:0.4rem;color:#111}
+.word-cursor{
+  display:inline-block;width:1.5px;height:14px;
+  background:#333;animation:blink 1s step-end infinite;vertical-align:middle;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* Excel UI mockup */
+.excel-ui{background:#fff}
+.excel-ribbon{background:var(--excel);padding:0.3rem 0.6rem;display:flex;gap:0.4rem;flex-wrap:wrap}
+.excel-ribbon .ribbon-tab.active-tab{background:#fff;color:var(--excel)}
+.excel-toolbar{
+  background:#e6f4ec;padding:0.35rem 0.8rem;
+  display:flex;gap:0.4rem;align-items:center;
+  border-bottom:1px solid var(--excel-mid);
+}
+.etool{
+  background:#fff;border:1px solid var(--excel-mid);
+  color:var(--excel);padding:0.18rem 0.55rem;border-radius:4px;
+  font-size:0.7rem;font-weight:700;cursor:default;
+}
+.formula-bar{
+  display:flex;align-items:center;gap:0.5rem;
+  background:#f8fdf9;border-bottom:1px solid var(--excel-mid);
+  padding:0.3rem 0.7rem;font-size:0.78rem;
+}
+.cell-ref{
+  background:#fff;border:1px solid var(--excel-mid);
+  padding:0.15rem 0.5rem;border-radius:4px;color:var(--excel);font-weight:700;
+  min-width:50px;text-align:center;font-size:0.75rem;
+}
+.formula-input{
+  flex:1;background:#fff;border:1px solid var(--excel-mid);
+  padding:0.15rem 0.5rem;border-radius:4px;
+  color:#333;font-size:0.78rem;font-family:'Tajawal',sans-serif;
+}
+.excel-grid{overflow-x:auto}
+.eg-table{width:100%;border-collapse:collapse;font-size:0.78rem}
+.eg-table th{
+  background:#e6f4ec;color:var(--excel);
+  padding:0.3rem 0.5rem;border:1px solid var(--excel-mid);
+  font-weight:700;text-align:center;min-width:70px;
+}
+.eg-table .row-num{
+  background:#e6f4ec;color:var(--excel);
+  padding:0.3rem 0.4rem;border:1px solid var(--excel-mid);
+  font-weight:700;text-align:center;width:30px;
+}
+.eg-table td{
+  padding:0.3rem 0.5rem;border:1px solid var(--border);
+  color:#333;text-align:center;min-width:70px;
+}
+.eg-table td.selected{background:#c5e8d1;border:2px solid var(--excel)}
+.eg-table td.header-row{background:#b8dfc8;color:#104a28;font-weight:700;text-align:center}
+.eg-table td.formula-cell{background:#e6f4ec;color:var(--excel);font-weight:600}
+.eg-table td.total-cell{background:#217346;color:#fff;font-weight:800}
+
+/* Shortcut table */
+.shortcut-table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:0.7rem 0}
+.shortcut-table th{
+  padding:0.55rem 0.8rem;background:var(--bg);
+  color:var(--muted);font-weight:700;text-align:right;
+  font-size:0.75rem;border-bottom:2px solid var(--border);
+}
+.shortcut-table td{
+  padding:0.5rem 0.8rem;border-bottom:1px solid var(--border);
+  color:#444;vertical-align:middle;
+}
+.shortcut-table tr:last-child td{border-bottom:none}
+.shortcut-table tr:hover td{background:var(--bg)}
+.kbd{
+  display:inline-flex;align-items:center;gap:0.2rem;
+  background:#f0f2f8;border:1px solid #c8cce0;border-bottom:2px solid #a8acd0;
+  color:var(--text);border-radius:5px;padding:0.15rem 0.5rem;
+  font-size:0.8rem;font-weight:700;font-family:monospace;
+}
+.kbd-word{border-color:var(--word-mid);border-bottom-color:var(--word);color:var(--word)}
+.kbd-excel{border-color:var(--excel-mid);border-bottom-color:var(--excel);color:var(--excel)}
+
+/* SECTION divider */
+.sec-divider{
+  display:flex;align-items:center;gap:1rem;
+  margin:2rem 0 1rem;
+}
+.sec-divider::before,.sec-divider::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+.sec-label{
+  font-size:0.72rem;font-weight:800;letter-spacing:0.1em;
+  color:var(--muted);text-transform:uppercase;white-space:nowrap;
+}
+
+/* HERO */
+#hero-page{
+  padding:0;max-width:100%;
+  background:linear-gradient(135deg,#1a2e5e 0%,#0d1a38 60%,#0a2a18 100%);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;position:relative;overflow:hidden;
+}
+.hero-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px);
+  background-size:28px 28px;pointer-events:none;
+}
+.hero-content{padding:2rem;position:relative;z-index:1;max-width:700px}
+.hero-badges{display:flex;gap:0.7rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+.hero-badge{
+  padding:0.35rem 1rem;border-radius:100px;font-size:0.82rem;font-weight:700;
+}
+.hb-w{background:rgba(43,87,154,0.5);border:1px solid rgba(100,150,255,0.35);color:#a8c4ff}
+.hb-e{background:rgba(33,115,70,0.5);border:1px solid rgba(80,200,120,0.35);color:#90e0b0}
+.hero-title{font-family:'Amiri',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.25;margin-bottom:1rem}
+.hero-title .hw{color:#6aacff}
+.hero-title .he{color:#5ddb8a}
+.hero-sub{color:rgba(255,255,255,0.65);font-size:0.95rem;line-height:1.8;margin-bottom:2.5rem;max-width:480px;margin-left:auto;margin-right:auto}
+.modules-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;max-width:600px;width:100%}
+.mod-btn{
+  border-radius:14px;padding:1.3rem 1rem;cursor:pointer;
+  border:1px solid;transition:all 0.2s;text-align:right;
+}
+.mod-btn-w{background:rgba(43,87,154,0.2);border-color:rgba(100,150,255,0.25)}
+.mod-btn-w:hover{background:rgba(43,87,154,0.4);transform:translateY(-2px)}
+.mod-btn-e{background:rgba(33,115,70,0.2);border-color:rgba(80,200,120,0.25)}
+.mod-btn-e:hover{background:rgba(33,115,70,0.4);transform:translateY(-2px)}
+.mod-btn .mb-icon{font-size:2rem;margin-bottom:0.5rem}
+.mod-btn .mb-title{font-size:1rem;font-weight:800;color:#fff;margin-bottom:0.2rem}
+.mod-btn .mb-desc{font-size:0.75rem;color:rgba(255,255,255,0.55);line-height:1.5}
+.mod-btn .mb-count{
+  display:inline-block;border-radius:100px;padding:0.15rem 0.6rem;
+  font-size:0.65rem;font-weight:700;margin-top:0.5rem;
+}
+.mc-w{background:rgba(100,150,255,0.2);color:#a8c4ff}
+.mc-e{background:rgba(80,200,120,0.2);color:#90e0b0}
+
+/* Chart mockup */
+.chart-area{padding:0.7rem;background:#fff}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding:0 0.5rem}
+.bar{border-radius:4px 4px 0 0;transition:all 0.3s;min-width:24px;flex:1}
+.bar-w{background:linear-gradient(to top,var(--word),#5b8fe8)}
+.bar-e{background:linear-gradient(to top,var(--excel),#4dab6e)}
+.chart-labels{display:flex;gap:8px;padding:0.3rem 0.5rem 0;font-size:0.68rem;color:var(--muted);text-align:center}
+.chart-labels span{flex:1}
+.chart-legend{display:flex;gap:1rem;justify-content:center;padding:0.5rem;font-size:0.72rem;color:var(--muted)}
+.cl-item{display:flex;align-items:center;gap:0.3rem}
+.cl-dot{width:10px;height:10px;border-radius:2px}
+
+/* Format demo */
+.format-demo{
+  background:#fff;padding:1rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;
+}
+.fd-before,.fd-after{background:var(--bg);border-radius:8px;padding:0.7rem;border:1px solid var(--border)}
+.fd-label{font-size:0.65rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem}
+.fd-text{font-size:0.82rem;color:#444;line-height:1.7}
+
+/* Hamburger */
+.ham{
+  display:none;position:fixed;top:0.9rem;left:0.9rem;
+  z-index:300;background:var(--surface);border:1px solid var(--border);
+  color:var(--text);width:38px;height:38px;border-radius:10px;
+  cursor:pointer;font-size:1rem;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);
+}
+.overlay{display:none;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,0.4)}
+.overlay.show{display:block}
+
+/* Responsive */
+@media(max-width:768px){
+  #sidebar{transform:translateX(100%);transition:transform 0.3s}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-right:0}
+  .page{padding:1.2rem}
+  .ham{display:flex}
+  .modules-row,.kv-grid{grid-template-columns:1fr}
+  .format-demo{grid-template-columns:1fr}
+  .hero-title{font-size:1.7rem}
+}
+
+/* progress bar */
+.progress-dots{display:flex;gap:0.4rem;margin-bottom:0.8rem;flex-wrap:wrap}
+.pdot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all 0.2s}
+.pdot.done-w{background:var(--word)}
+.pdot.done-e{background:var(--excel)}
+.pdot.current{transform:scale(1.4);box-shadow:0 0 0 2px rgba(43,87,154,0.3)}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSB()"></div>
+<button class="ham" onclick="toggleSB()">☰</button>
+
+<!-- ══ SIDEBAR ══ -->
+<div id="sidebar">
+  <div class="sb-logo">
+    <div class="chips"><span class="chip chip-w">📝 Word</span><span class="chip chip-e">📊 Excel</span></div>
+    <div class="app-name">دورة Office الاحترافية</div>
+    <div class="app-sub">من الصفر حتى الاحتراف — بالعربي</div>
+  </div>
+  <nav>
+    <div class="nav-group-title">🏠 البداية</div>
+    <div class="nav-item active" onclick="goPage('hero')"><span class="nav-icon">🎯</span>الصفحة الرئيسية</div>
+
+    <div class="nav-group-title">📝 Microsoft Word</div>
+    <div class="nav-item" onclick="goPage('w1')"><span class="nav-icon">1️⃣</span>التعرف على الواجهة<span class="nav-badge">أساسي</span></div>
+    <div class="nav-item" onclick="goPage('w2')"><span class="nav-icon">2️⃣</span>التنسيق الأساسي</div>
+    <div class="nav-item" onclick="goPage('w3')"><span class="nav-icon">3️⃣</span>الفقرات والمسافات</div>
+    <div class="nav-item" onclick="goPage('w4')"><span class="nav-icon">4️⃣</span>الجداول</div>
+    <div class="nav-item" onclick="goPage('w5')"><span class="nav-icon">5️⃣</span>الصور والأشكال</div>
+    <div class="nav-item" onclick="goPage('w6')"><span class="nav-icon">6️⃣</span>رأس وتذييل الصفحة</div>
+    <div class="nav-item" onclick="goPage('w7')"><span class="nav-icon">7️⃣</span>الطباعة والتصدير<span class="nav-badge">PDF</span></div>
+    <div class="nav-item" onclick="goPage('w8')"><span class="nav-icon">⭐</span>اختصارات الاحتراف</div>
+
+    <div class="nav-group-title">📊 Microsoft Excel</div>
+    <div class="nav-item" onclick="goPage('e1')"><span class="nav-icon">1️⃣</span>التعرف على الواجهة<span class="nav-badge excel-badge">أساسي</span></div>
+    <div class="nav-item" onclick="goPage('e2')"><span class="nav-icon">2️⃣</span>إدخال البيانات والتنسيق</div>
+    <div class="nav-item" onclick="goPage('e3')"><span class="nav-icon">3️⃣</span>المعادلات الأساسية</div>
+    <div class="nav-item" onclick="goPage('e4')"><span class="nav-icon">4️⃣</span>الدوال الشائعة</div>
+    <div class="nav-item" onclick="goPage('e5')"><span class="nav-icon">5️⃣</span>الرسوم البيانية</div>
+    <div class="nav-item" onclick="goPage('e6')"><span class="nav-icon">6️⃣</span>الفلترة والترتيب</div>
+    <div class="nav-item" onclick="goPage('e7')"><span class="nav-icon">7️⃣</span>الجداول المحورية<span class="nav-badge excel-badge">متقدم</span></div>
+    <div class="nav-item" onclick="goPage('e8')"><span class="nav-icon">⭐</span>اختصارات الاحتراف</div>
+  </nav>
+  <div class="sb-footer">🎓 دورة تفاعلية شاملة<br>كل درس يحتوي أمثلة بصرية</div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div id="main">
+
+<!-- ══════ HERO ══════ -->
+<div id="page-hero" class="page active" style="max-width:100%;padding:0">
+<div id="hero-page">
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badges">
+      <span class="hero-badge hb-w">📝 Microsoft Word</span>
+      <span class="hero-badge hb-e">📊 Microsoft Excel</span>
+    </div>
+    <h1 class="hero-title">تعلّم <span class="hw">Word</span> و<span class="he">Excel</span><br>من الصفر للاحتراف</h1>
+    <p class="hero-sub">دورة عربية شاملة مع أمثلة بصرية تفاعلية — ابدأ الحين ووصل لمستوى الاحتراف خطوة بخطوة</p>
+    <div class="modules-row">
+      <div class="mod-btn mod-btn-w" onclick="goPage('w1')">
+        <div class="mb-icon">📝</div>
+        <div class="mb-title">Microsoft Word</div>
+        <div class="mb-desc">من كتابة النصوص حتى الوثائق الاحترافية</div>
+        <div class="mb-count mc-w">8 دروس</div>
+      </div>
+      <div class="mod-btn mod-btn-e" onclick="goPage('e1')">
+        <div class="mb-icon">📊</div>
+        <div class="mb-title">Microsoft Excel</div>
+        <div class="mb-desc">من الجداول البسيطة حتى الجداول المحورية</div>
+        <div class="mb-count mc-e">8 دروس</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════ WORD LESSONS ══════ -->
+
+<!-- W1 -->
+<div id="page-w1" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📝 Word <span>›</span> الدرس الأول</div>
+    <h1 class="page-title">التعرف على واجهة Word</h1>
+    <p class="page-subtitle">أول خطوة — اعرف شلون تتنقل بالبرنامج قبل ما تكتب حرف</p>
+    <div class="title-line line-word"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">🖥️</div><div class="lc-title">واجهة Word — تعرف على كل جزء<small>الشريط، الأدوات، ومنطقة الكتابة</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — واجهة Microsoft Word</div>
+          <div class="word-ui">
+            <div class="word-ribbon">
+              <span class="ribbon-tab active-tab">الرئيسية</span>
+              <span class="ribbon-tab">إدراج</span>
+              <span class="ribbon-tab">تخطيط</span>
+              <span class="ribbon-tab">مراجعة</span>
+              <span class="ribbon-tab">عرض</span>
+            </div>
+            <div class="ribbon-tools">
+              <span class="rtool active-tool">B</span>
+              <span class="rtool">I</span>
+              <span class="rtool">U</span>
+              <span style="width:1px;height:20px;background:#c8cce0;margin:0 4px"></span>
+              <span class="rtool">≡</span>
+              <span class="rtool">≣</span>
+              <span class="rtool">≡</span>
+              <span style="width:1px;height:20px;background:#c8cce0;margin:0 4px"></span>
+              <span class="rtool">Calibri</span>
+              <span class="rtool">12 ▼</span>
+              <span style="width:1px;height:20px;background:#c8cce0;margin:0 4px"></span>
+              <span class="rtool">A↑</span>
+              <span class="rtool" style="color:#e05252">A</span>
+            </div>
+            <div class="word-doc">
+              <div class="word-title-line">تقرير المبيعات الشهري</div>
+              <div style="text-align:center;font-size:0.75rem;color:#888;margin-bottom:0.5rem">يناير 2026</div>
+              <p style="text-indent:1.5rem">تحتوي هذه الوثيقة على ملخص مبيعات الشهر الماضي مع تحليل مقارن بالفترة السابقة. <span class="word-cursor"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-block">كل جزء من الواجهة له اسم ووظيفة محددة:</div>
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">شريط التبويبات</div><div class="kv-val">الرئيسية، إدراج، تخطيط...</div></div>
+          <div class="kv-item"><div class="kv-key">شريط الأدوات</div><div class="kv-val">أزرار التنسيق السريع</div></div>
+          <div class="kv-item"><div class="kv-key">منطقة الكتابة</div><div class="kv-val">المحاكاة البيضاء — هنا تكتب</div></div>
+          <div class="kv-item"><div class="kv-key">شريط الحالة</div><div class="kv-val">عدد الكلمات، الصفحة الحالية</div></div>
+        </div>
+        <div class="info-box info-tip"><div class="ib-icon">💡</div><p><strong>نصيحة:</strong> أول ما تفتح Word، اضغط <span class="kbd">Ctrl</span>+<span class="kbd">S</span> واحفظ الملف بالاسم الصحيح — قبل ما تكتب أي شي!</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">📄</div><div class="lc-title">إنشاء ملف جديد وفتح ملف موجود<small>الطرق الثلاث</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body">
+      <div class="lc-body-inner">
+        <ol class="steps-ol">
+          <li><span class="sn sn-w">1</span><div><strong>ملف جديد:</strong> اضغط <span class="kbd kbd-word">Ctrl+N</span> أو من قائمة ملف ← جديد</div></li>
+          <li><span class="sn sn-w">2</span><div><strong>فتح ملف:</strong> اضغط <span class="kbd kbd-word">Ctrl+O</span> واختار الملف</div></li>
+          <li><span class="sn sn-w">3</span><div><strong>حفظ:</strong> <span class="kbd kbd-word">Ctrl+S</span> للحفظ السريع، أو "حفظ باسم" لتغيير المكان</div></li>
+        </ol>
+        <div class="info-box info-word"><div class="ib-icon">📌</div><p>اختار الصيغة الصحيحة عند الحفظ: <strong>.docx</strong> للوورد العادي، <strong>.pdf</strong> للإرسال الرسمي</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- W2 -->
+<div id="page-w2" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📝 Word <span>›</span> الدرس الثاني</div>
+    <h1 class="page-title">التنسيق الأساسي</h1>
+    <p class="page-subtitle">خط، حجم، لون، غامق، مائل — أسرار الكتابة الجميلة</p>
+    <div class="title-line line-word"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">✏️</div><div class="lc-title">تنسيق النص — غامق، مائل، مسطّر<small>الأكثر استخداماً في كل وثيقة</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — تنسيقات النص</div>
+          <div class="format-demo">
+            <div class="fd-before">
+              <div class="fd-label">❌ بدون تنسيق</div>
+              <div class="fd-text">تقرير المبيعات الشهرية للشركة وصلت المبيعات لأعلى مستوياتها</div>
+            </div>
+            <div class="fd-after">
+              <div class="fd-label">✅ مع تنسيق</div>
+              <div class="fd-text">
+                <span style="font-size:1rem;font-weight:800;color:#1a1d2e">تقرير المبيعات الشهرية</span><br>
+                <span style="color:var(--word);font-weight:700">وصلت المبيعات</span> لأعلى مستوياتها <span style="text-decoration:underline;color:#e05252">هذا الشهر</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">غامق Bold</div><div class="kv-val"><span class="kbd kbd-word">Ctrl+B</span></div></div>
+          <div class="kv-item"><div class="kv-key">مائل Italic</div><div class="kv-val"><span class="kbd kbd-word">Ctrl+I</span></div></div>
+          <div class="kv-item"><div class="kv-key">مسطّر Underline</div><div class="kv-val"><span class="kbd kbd-word">Ctrl+U</span></div></div>
+          <div class="kv-item"><div class="kv-key">لون النص</div><div class="kv-val">A مع سهم في الشريط</div></div>
+        </div>
+        <div class="info-box info-tip"><div class="ib-icon">💡</div><p>حدد النص أولاً، ثم طبق التنسيق — لا تضغط الزر وتكتب. الفرق كبير في السرعة!</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">🔤</div><div class="lc-title">الخط والحجم<small>اختيار الخط المناسب للوثيقة</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — أنواع الخطوط وحجومها</div>
+          <div style="background:#fff;padding:1rem">
+            <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;font-family:serif">Calibri — للوثائق الرسمية — 12pt</div>
+            <div style="font-size:1rem;font-weight:400;color:#555;margin-bottom:0.4rem">Arial — للنصوص العادية — 11pt</div>
+            <div style="font-size:1.3rem;font-weight:800;color:var(--word);margin-bottom:0.4rem">العنوان الرئيسي — 18pt — غامق</div>
+            <div style="font-size:0.85rem;color:#888">نص صغير للحواشي والتوضيحات — 9pt</div>
+          </div>
+        </div>
+        <div class="info-box info-word"><div class="ib-icon">📌</div><p>للوثائق الرسمية: استخدم <strong>Calibri أو Times New Roman</strong> حجم <strong>12pt</strong> لجسم النص، و<strong>14-16pt</strong> للعناوين.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">🎨</div><div class="lc-title">Styles — أنماط التنسيق الجاهزة<small>أسرع طريقة لتنسيق احترافي</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — أنماط Word الجاهزة</div>
+          <div class="word-ui">
+            <div class="ribbon-tools" style="gap:0.4rem">
+              <span class="rtool active-tool" style="font-size:0.9rem;font-weight:800">عنوان 1</span>
+              <span class="rtool" style="font-size:0.8rem;font-weight:700;color:#444">عنوان 2</span>
+              <span class="rtool" style="font-size:0.72rem">عادي</span>
+              <span class="rtool" style="font-size:0.72rem;color:#666;font-style:italic">اقتباس</span>
+              <span class="rtool" style="font-size:0.72rem;text-decoration:underline;color:var(--word)">رابط</span>
+            </div>
+            <div class="word-doc">
+              <div style="font-size:1.1rem;font-weight:800;color:var(--word);margin-bottom:0.3rem">الفصل الأول: مقدمة</div>
+              <div style="font-size:0.9rem;font-weight:700;color:#444;margin-bottom:0.3rem">1.1 خلفية البحث</div>
+              <p style="font-size:0.8rem;color:#555">يهدف هذا البحث إلى دراسة...</p>
+            </div>
+          </div>
+        </div>
+        <div class="info-box info-tip"><div class="ib-icon">💡</div><p>استخدم <strong>Styles</strong> من أول ما تكتب — هكذا يمكنك توليد فهرس المحتويات تلقائياً بضغطة واحدة!</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- W3 -->
+<div id="page-w3" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📝 Word <span>›</span> الدرس الثالث</div>
+    <h1 class="page-title">الفقرات والمسافات</h1>
+    <p class="page-subtitle">المحاذاة، المسافة البادئة، التباعد — الفرق بين الوثيقة العادية والاحترافية</p>
+    <div class="title-line line-word"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">📐</div><div class="lc-title">المحاذاة — يمين، يسار، وسط، ضبط<small>كل وثيقة لها محاذاتها المناسبة</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — أنواع المحاذاة</div>
+          <div style="background:#fff;padding:1rem;display:grid;gap:0.6rem">
+            <div style="border:1px solid var(--border);border-radius:6px;padding:0.6rem">
+              <div style="font-size:0.65rem;color:var(--muted);margin-bottom:0.3rem">محاذاة يمين ← للنصوص العربية</div>
+              <div style="text-align:right;font-size:0.82rem;color:#333;background:var(--word-light);padding:0.4rem;border-radius:4px">هذا النص محاذٍ لليمين وهو المناسب للكتابة العربية في المستندات الرسمية.</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:6px;padding:0.6rem">
+              <div style="font-size:0.65rem;color:var(--muted);margin-bottom:0.3rem">توسيط ← للعناوين والتواريخ</div>
+              <div style="text-align:center;font-size:0.82rem;font-weight:700;color:#333;background:var(--bg);padding:0.4rem;border-radius:4px">عنوان الوثيقة الرسمية</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:6px;padding:0.6rem">
+              <div style="font-size:0.65rem;color:var(--muted);margin-bottom:0.3rem">ضبط Justify ← لجسم النص الطويل</div>
+              <div style="text-align:justify;font-size:0.82rem;color:#333;background:var(--bg);padding:0.4rem;border-radius:4px">يُستخدم الضبط في الكتب والتقارير الطويلة لأنه يجعل حواف النص منتظمة من الجانبين ويعطي مظهراً أنيقاً ومتوازناً.</div>
+            </div>
+          </div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">محاذاة يمين</div><div class="kv-val"><span class="kbd kbd-word">Ctrl+R</span></div></div>
+          <div class="kv-item"><div class="kv-key">توسيط</div><div class="kv-val"><span class="kbd kbd-word">Ctrl+E</span></div></div>
+          <div class="kv-item"><div class="kv-key">محاذاة يسار</div><div class="kv-val"><span class="kbd kbd-word">Ctrl+L</span></div></div>
+          <div class="kv-item"><div class="kv-key">ضبط Justify</div><div class="kv-val"><span class="kbd kbd-word">Ctrl+J</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">↕️</div><div class="lc-title">التباعد بين الأسطر<small>1.0 أو 1.5 أو 2.0 — متى تستخدم كل واحد؟</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — مقارنة التباعد</div>
+          <div style="background:#fff;padding:1rem;display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
+            <div>
+              <div style="font-size:0.65rem;color:var(--muted);margin-bottom:0.3rem;font-weight:700">1.0 — للنصوص المضغوطة</div>
+              <div style="line-height:1.2;font-size:0.78rem;color:#444;background:var(--bg);padding:0.5rem;border-radius:4px">هذا نص مثال<br>لتباعد الأسطر الواحد<br>مناسب للحواشي فقط</div>
+            </div>
+            <div>
+              <div style="font-size:0.65rem;color:var(--muted);margin-bottom:0.3rem;font-weight:700">1.5 — المعيار المثالي</div>
+              <div style="line-height:1.8;font-size:0.78rem;color:#444;background:var(--word-light);padding:0.5rem;border-radius:4px;border:1px solid var(--word-mid)">هذا نص مثال<br>لتباعد مثالي وراحة<br>في القراءة ✅</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-box info-word"><div class="ib-icon">📌</div><p>للوثائق الرسمية والتقارير: استخدم تباعد <strong>1.15 أو 1.5</strong> — مريح للقراءة ومناسب للطباعة.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- W4 -->
+<div id="page-w4" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📝 Word <span>›</span> الدرس الرابع</div>
+    <h1 class="page-title">الجداول في Word</h1>
+    <p class="page-subtitle">إنشاء جداول احترافية، دمج الخلايا، وتنسيق الجداول</p>
+    <div class="title-line line-word"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">📋</div><div class="lc-title">إنشاء جدول وتنسيقه<small>من إدراج ← جدول</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — جدول تقرير احترافي في Word</div>
+          <div class="word-ui">
+            <div class="word-doc" style="padding:0.8rem">
+              <div class="word-title-line" style="margin-bottom:0.7rem">جدول المبيعات الفصلية</div>
+              <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
+                <tr>
+                  <td style="background:var(--word);color:#fff;padding:0.4rem 0.6rem;font-weight:700;border:1px solid var(--word)">المنتج</td>
+                  <td style="background:var(--word);color:#fff;padding:0.4rem 0.6rem;font-weight:700;border:1px solid var(--word);text-align:center">Q1</td>
+                  <td style="background:var(--word);color:#fff;padding:0.4rem 0.6rem;font-weight:700;border:1px solid var(--word);text-align:center">Q2</td>
+                  <td style="background:var(--word);color:#fff;padding:0.4rem 0.6rem;font-weight:700;border:1px solid var(--word);text-align:center">الإجمالي</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.35rem 0.6rem;border:1px solid var(--border)">المنتج أ</td>
+                  <td style="padding:0.35rem 0.6rem;border:1px solid var(--border);text-align:center">15,000</td>
+                  <td style="padding:0.35rem 0.6rem;border:1px solid var(--border);text-align:center">18,500</td>
+                  <td style="padding:0.35rem 0.6rem;border:1px solid var(--border);text-align:center;font-weight:700;color:var(--word)">33,500</td>
+                </tr>
+                <tr style="background:var(--bg)">
+                  <td style="padding:0.35rem 0.6rem;border:1px solid var(--border)">المنتج ب</td>
+                  <td style="padding:0.35rem 0.6rem;border:1px solid var(--border);text-align:center">9,200</td>
+                  <td style="padding:0.35rem 0.6rem;border:1px solid var(--border);text-align:center">11,800</td>
+                  <td style="padding:0.35rem 0.6rem;border:1px solid var(--border);text-align:center;font-weight:700;color:var(--word)">21,000</td>
+                </tr>
+                <tr>
+                  <td style="background:#1a3a6b;color:#fff;padding:0.4rem 0.6rem;font-weight:700;border:1px solid #1a3a6b">الإجمالي</td>
+                  <td style="background:#1a3a6b;color:#fff;padding:0.4rem 0.6rem;text-align:center;font-weight:700;border:1px solid #1a3a6b">24,200</td>
+                  <td style="background:#1a3a6b;color:#fff;padding:0.4rem 0.6rem;text-align:center;font-weight:700;border:1px solid #1a3a6b">30,300</td>
+                  <td style="background:#1a3a6b;color:#fff;padding:0.4rem 0.6rem;text-align:center;font-weight:700;border:1px solid #1a3a6b">54,500</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <ol class="steps-ol">
+          <li><span class="sn sn-w">1</span>إدراج ← جدول ← اختر عدد الأعمدة والصفوف</li>
+          <li><span class="sn sn-w">2</span>انقر داخل الجدول ← ستظهر تبويبة "تصميم الجدول"</li>
+          <li><span class="sn sn-w">3</span>اختر نمط جاهز من القائمة أو نسّق يدوياً</li>
+          <li><span class="sn sn-w">4</span>لدمج خلايا: حدد الخلايا ← كليك يمين ← دمج الخلايا</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- W5 -->
+<div id="page-w5" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📝 Word <span>›</span> الدرس الخامس</div>
+    <h1 class="page-title">الصور والأشكال</h1>
+    <p class="page-subtitle">إدراج الصور، تغيير حجمها، واللف النصي حولها</p>
+    <div class="title-line line-word"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">🖼️</div><div class="lc-title">إدراج صورة وضبط اللف النصي<small>Wrap Text — السر الذي لا يعرفه الكثيرون</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — اللف النصي حول الصورة</div>
+          <div class="word-doc" style="display:flex;gap:0.8rem;align-items:flex-start">
+            <div style="flex-shrink:0;width:80px;height:80px;background:linear-gradient(135deg,var(--word-light),var(--word-mid));border-radius:8px;border:2px solid var(--word);display:flex;align-items:center;justify-content:center;font-size:2rem">🏢</div>
+            <div style="font-size:0.8rem;color:#444;line-height:1.8">
+              هنا يظهر النص ملتفاً حول الصورة بشكل احترافي. خاصية اللف النصي (Wrap Text) تسمح لك بوضع الصور داخل النص بدلاً من أن تكون عائقاً في منتصف الصفحة. اختر "مربع" أو "ضيق" للنتيجة الأجمل.
+            </div>
+          </div>
+        </div>
+        <ol class="steps-ol">
+          <li><span class="sn sn-w">1</span>إدراج ← صور ← اختر صورة من جهازك</li>
+          <li><span class="sn sn-w">2</span>انقر على الصورة ← ستظهر أيقونة اللف بجانبها</li>
+          <li><span class="sn sn-w">3</span>اختر: <strong>مضمّن</strong> (في سطر النص) أو <strong>مربع</strong> (تعوم فوق النص)</li>
+          <li><span class="sn sn-w">4</span>اسحب زوايا الصورة لتغيير الحجم مع الإبقاء على النسبة</li>
+        </ol>
+        <div class="info-box info-warn"><div class="ib-icon">⚠️</div><p><strong>تجنب:</strong> لا تضغط Enter لتحريك الصورة — استخدم اللف النصي وحرّكها بالسحب مباشرة.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- W6 -->
+<div id="page-w6" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📝 Word <span>›</span> الدرس السادس</div>
+    <h1 class="page-title">رأس وتذييل الصفحة</h1>
+    <p class="page-subtitle">ترقيم الصفحات، اسم الشركة، والتاريخ — في كل صفحة تلقائياً</p>
+    <div class="title-line line-word"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">📑</div><div class="lc-title">Header & Footer — الرأس والتذييل<small>يظهر في كل صفحة تلقائياً</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — رأس وتذييل احترافي</div>
+          <div class="word-ui">
+            <div style="background:#e8f0fc;border-bottom:2px dashed var(--word-mid);padding:0.35rem 1rem;display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:0.72rem;color:var(--word);font-weight:700">شركة النجاح للتجارة</span>
+              <span style="font-size:0.72rem;color:var(--muted)">سري وخاص</span>
+            </div>
+            <div class="word-doc">
+              <p>محتوى الوثيقة هنا...</p>
+            </div>
+            <div style="background:#e8f0fc;border-top:2px dashed var(--word-mid);padding:0.35rem 1rem;display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:0.72rem;color:var(--muted)">يناير 2026</span>
+              <span style="font-size:0.72rem;color:var(--word);font-weight:700">الصفحة 1 من 5</span>
+            </div>
+          </div>
+        </div>
+        <ol class="steps-ol">
+          <li><span class="sn sn-w">1</span>إدراج ← رأس الصفحة ← اختر تصميم</li>
+          <li><span class="sn sn-w">2</span>اكتب ما تريد (اسم الشركة، التاريخ...)</li>
+          <li><span class="sn sn-w">3</span>لإضافة رقم الصفحة: إدراج ← رقم الصفحة</li>
+          <li><span class="sn sn-w">4</span>انقر مرتين خارج المنطقة للعودة للكتابة</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- W7 -->
+<div id="page-w7" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📝 Word <span>›</span> الدرس السابع</div>
+    <h1 class="page-title">الطباعة والتصدير لـ PDF</h1>
+    <p class="page-subtitle">إعدادات الطباعة الصحيحة والتصدير الاحترافي</p>
+    <div class="title-line line-word"></div>
+  </div>
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">🖨️</div><div class="lc-title">الطباعة وتصدير PDF<small>إعدادات احترافية</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">معاينة الطباعة</div><div class="kv-val"><span class="kbd kbd-word">Ctrl+P</span></div></div>
+          <div class="kv-item"><div class="kv-key">تصدير PDF</div><div class="kv-val">ملف ← تصدير ← PDF</div></div>
+          <div class="kv-item"><div class="kv-key">إعداد الصفحة</div><div class="kv-val">تخطيط ← الهوامش</div></div>
+          <div class="kv-item"><div class="kv-key">اتجاه الصفحة</div><div class="kv-val">عمودي أو أفقي</div></div>
+        </div>
+        <div class="info-box info-tip"><div class="ib-icon">💡</div><p><strong>نصيحة الاحتراف:</strong> عند الإرسال الرسمي دائماً أرسل <strong>PDF</strong> — يضمن أن التنسيق لا يتغير عند المستقبل مهما كان إصدار Word عنده.</p></div>
+        <ol class="steps-ol">
+          <li><span class="sn sn-w">1</span>تأكد من إعداد الهوامش (A4: 2.5cm من كل جهة)</li>
+          <li><span class="sn sn-w">2</span>راجع معاينة الطباعة وتأكد من ترقيم الصفحات</li>
+          <li><span class="sn sn-w">3</span>ملف ← تصدير ← إنشاء مستند PDF/XPS</li>
+          <li><span class="sn sn-w">4</span>اختر "تحسين لـ: الطباعة" للجودة العالية</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- W8 -->
+<div id="page-w8" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📝 Word <span>›</span> اختصارات الاحتراف</div>
+    <h1 class="page-title">⭐ اختصارات تخليك محترف</h1>
+    <p class="page-subtitle">الاختصارات اللي تضاعف سرعتك ×3</p>
+    <div class="title-line line-word"></div>
+  </div>
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-w">⭐</div><div class="lc-title">أهم 15 اختصار في Word<small>احفظهم واصير محترف</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <table class="shortcut-table">
+          <tr><th>الاختصار</th><th>الوظيفة</th></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+Z</span></td><td>تراجع — أهم اختصار على الإطلاق</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+Y</span></td><td>إعادة ما تراجعت عنه</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+A</span></td><td>تحديد كل النص</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+C</span></td><td>نسخ</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+X</span></td><td>قص</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+V</span></td><td>لصق</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+F</span></td><td>بحث في النص</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+H</span></td><td>بحث واستبدال</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+B</span></td><td>غامق</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+I</span></td><td>مائل</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+U</span></td><td>مسطّر</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+P</span></td><td>طباعة</td></tr>
+          <tr><td><span class="kbd kbd-word">F7</span></td><td>التدقيق الإملائي</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+Home</span></td><td>الانتقال لبداية الوثيقة</td></tr>
+          <tr><td><span class="kbd kbd-word">Ctrl+End</span></td><td>الانتقال لنهاية الوثيقة</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ EXCEL LESSONS ══════ -->
+
+<!-- E1 -->
+<div id="page-e1" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📊 Excel <span>›</span> الدرس الأول</div>
+    <h1 class="page-title">التعرف على واجهة Excel</h1>
+    <p class="page-subtitle">الخلية، الصف، العمود، ورقة العمل — المصطلحات الأساسية</p>
+    <div class="title-line line-excel"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">🏗️</div><div class="lc-title">واجهة Excel — كل جزء ووظيفته<small>الشبكة، شريط المعادلات، وأوراق العمل</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — واجهة Microsoft Excel</div>
+          <div class="excel-ui">
+            <div class="excel-ribbon">
+              <span class="ribbon-tab active-tab">الرئيسية</span>
+              <span class="ribbon-tab">إدراج</span>
+              <span class="ribbon-tab">صيغ</span>
+              <span class="ribbon-tab">بيانات</span>
+            </div>
+            <div class="excel-toolbar">
+              <span class="etool">B</span>
+              <span class="etool">I</span>
+              <span class="etool">%</span>
+              <span class="etool">,</span>
+              <span class="etool">.0</span>
+              <span class="etool">←</span>
+              <span class="etool">↔</span>
+            </div>
+            <div class="formula-bar">
+              <span class="cell-ref">B3</span>
+              <span style="color:var(--muted);font-size:0.8rem">fx</span>
+              <div class="formula-input">=SUM(B2:B6)</div>
+            </div>
+            <div class="excel-grid">
+              <table class="eg-table">
+                <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+                <tr><td class="row-num">1</td><td class="header-row">المنتج</td><td class="header-row">المبيعات</td><td class="header-row">التكلفة</td><td class="header-row">الربح</td></tr>
+                <tr><td class="row-num">2</td><td>منتج أ</td><td>5000</td><td>3000</td><td class="formula-cell">=B2-C2</td></tr>
+                <tr><td class="row-num">3</td><td>منتج ب</td><td class="selected">7500</td><td>4500</td><td class="formula-cell">=B3-C3</td></tr>
+                <tr><td class="row-num">4</td><td>منتج ج</td><td>3200</td><td>2100</td><td class="formula-cell">=B4-C4</td></tr>
+                <tr><td class="row-num">5</td><td class="total-cell">الإجمالي</td><td class="total-cell">15,700</td><td class="total-cell">9,600</td><td class="total-cell">6,100</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">الخلية (Cell)</div><div class="kv-val">تقاطع عمود وصف — مثل B3</div></div>
+          <div class="kv-item"><div class="kv-key">الصف (Row)</div><div class="kv-val">أفقي — مرقّم 1,2,3...</div></div>
+          <div class="kv-item"><div class="kv-key">العمود (Column)</div><div class="kv-val">رأسي — مسمّى A,B,C...</div></div>
+          <div class="kv-item"><div class="kv-key">شريط المعادلات</div><div class="kv-val">يعرض محتوى الخلية المحددة</div></div>
+        </div>
+        <div class="info-box info-excel"><div class="ib-icon">📌</div><p>الخلية <strong>B3</strong> تعني: العمود B، الصف 3. هذا هو "عنوان" الخلية وتستخدمه في المعادلات.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E2 -->
+<div id="page-e2" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📊 Excel <span>›</span> الدرس الثاني</div>
+    <h1 class="page-title">إدخال البيانات والتنسيق</h1>
+    <p class="page-subtitle">أنواع البيانات، تنسيق الأرقام، والألوان</p>
+    <div class="title-line line-excel"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">📥</div><div class="lc-title">أنواع البيانات في Excel<small>نص، رقم، تاريخ — كل واحد له قواعده</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — أنواع البيانات في الخلايا</div>
+          <div class="excel-ui">
+            <div class="formula-bar"><span class="cell-ref">A1</span><span style="color:var(--muted);font-size:0.8rem">fx</span><div class="formula-input">اسم الموظف</div></div>
+            <div class="excel-grid">
+              <table class="eg-table">
+                <tr><th></th><th>A — نص</th><th>B — رقم</th><th>C — تاريخ</th><th>D — عملة</th></tr>
+                <tr><td class="row-num">1</td><td class="header-row">الاسم</td><td class="header-row" style="text-align:center">الراتب</td><td class="header-row">تاريخ التوظيف</td><td class="header-row">المكافأة</td></tr>
+                <tr><td class="row-num">2</td><td>أحمد محمد</td><td style="text-align:center">5,000</td><td style="color:var(--excel);font-weight:600">2023/01/15</td><td style="color:#155228;font-weight:600">500 ر.س</td></tr>
+                <tr><td class="row-num">3</td><td>فاطمة علي</td><td style="text-align:center">6,200</td><td style="color:var(--excel);font-weight:600">2022/08/01</td><td style="color:#155228;font-weight:600">620 ر.س</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">نص</div><div class="kv-val">يُحاذى يساراً تلقائياً</div></div>
+          <div class="kv-item"><div class="kv-key">رقم</div><div class="kv-val">يُحاذى يميناً تلقائياً</div></div>
+          <div class="kv-item"><div class="kv-key">تاريخ</div><div class="kv-val">اكتبه: 2026/01/15</div></div>
+          <div class="kv-item"><div class="kv-key">عملة</div><div class="kv-val">نسّقه من: تنسيق الخلايا</div></div>
+        </div>
+        <div class="info-box info-tip"><div class="ib-icon">💡</div><p>إذا كتبت رقم وظهر يساراً، هذا يعني Excel يعتبره نصاً — تأكد من عدم وجود مسافة قبله.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E3 -->
+<div id="page-e3" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📊 Excel <span>›</span> الدرس الثالث</div>
+    <h1 class="page-title">المعادلات الأساسية</h1>
+    <p class="page-subtitle">كل معادلة تبدأ بـ = — الجمع، الطرح، الضرب، القسمة</p>
+    <div class="title-line line-excel"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">🧮</div><div class="lc-title">كتابة أول معادلة<small>= هي مفتاح كل شي</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — المعادلات الأساسية الأربعة</div>
+          <div class="excel-ui">
+            <div class="formula-bar"><span class="cell-ref">D2</span><span style="color:var(--muted);font-size:0.8rem">fx</span><div class="formula-input">=B2-C2</div></div>
+            <div class="excel-grid">
+              <table class="eg-table">
+                <tr><th></th><th>A</th><th>B — المبيعات</th><th>C — التكلفة</th><th>D — الربح</th></tr>
+                <tr><td class="row-num">1</td><td class="header-row">المنتج</td><td class="header-row">المبيعات</td><td class="header-row">التكلفة</td><td class="header-row">الربح =B-C</td></tr>
+                <tr><td class="row-num">2</td><td>أ</td><td>10,000</td><td>6,000</td><td class="formula-cell selected">4,000</td></tr>
+                <tr><td class="row-num">3</td><td>ب</td><td>8,500</td><td>5,200</td><td class="formula-cell">3,300</td></tr>
+                <tr><td class="row-num">4</td><td>الجمع</td><td class="formula-cell">=SUM(B2:B3)</td><td class="formula-cell">=SUM(C2:C3)</td><td class="total-cell">7,300</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">الجمع</div><div class="kv-val">=A1+B1 أو =SUM(A1:A10)</div></div>
+          <div class="kv-item"><div class="kv-key">الطرح</div><div class="kv-val">=A1-B1</div></div>
+          <div class="kv-item"><div class="kv-key">الضرب</div><div class="kv-val">=A1*B1</div></div>
+          <div class="kv-item"><div class="kv-key">القسمة</div><div class="kv-val">=A1/B1</div></div>
+        </div>
+        <div class="info-box info-excel"><div class="ib-icon">📌</div><p><strong>السر الذهبي:</strong> بعد كتابة المعادلة في خلية واحدة، اسحب الزاوية الخضراء لأسفل — Excel يطبّق المعادلة على كل الصفوف تلقائياً!</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E4 -->
+<div id="page-e4" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📊 Excel <span>›</span> الدرس الرابع</div>
+    <h1 class="page-title">الدوال الشائعة</h1>
+    <p class="page-subtitle">SUM, AVERAGE, COUNT, IF, VLOOKUP — الدوال التي يحتاجها الجميع</p>
+    <div class="title-line line-excel"></div>
+  </div>
+
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">📐</div><div class="lc-title">الدوال الأساسية — SUM, AVERAGE, COUNT<small>الثلاثة التي لا غنى عنهم</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — الدوال الإحصائية</div>
+          <div class="excel-ui">
+            <div class="formula-bar"><span class="cell-ref">B7</span><span style="color:var(--muted);font-size:0.8rem">fx</span><div class="formula-input">=AVERAGE(B2:B6)</div></div>
+            <div class="excel-grid">
+              <table class="eg-table">
+                <tr><th></th><th>A</th><th>B — الدرجات</th></tr>
+                <tr><td class="row-num">2</td><td>طالب 1</td><td>85</td></tr>
+                <tr><td class="row-num">3</td><td>طالب 2</td><td>92</td></tr>
+                <tr><td class="row-num">4</td><td>طالب 3</td><td>78</td></tr>
+                <tr><td class="row-num">5</td><td>طالب 4</td><td>95</td></tr>
+                <tr><td class="row-num">6</td><td>طالب 5</td><td>88</td></tr>
+                <tr><td class="row-num">7</td><td style="background:#b8dfc8;font-weight:700">المجموع</td><td class="formula-cell">=SUM(B2:B6) → 438</td></tr>
+                <tr><td class="row-num">8</td><td style="background:#b8dfc8;font-weight:700">المعدل</td><td class="selected formula-cell">=AVERAGE → 87.6</td></tr>
+                <tr><td class="row-num">9</td><td style="background:#b8dfc8;font-weight:700">العدد</td><td class="formula-cell">=COUNT → 5</td></tr>
+                <tr><td class="row-num">10</td><td style="background:#b8dfc8;font-weight:700">الأعلى</td><td class="total-cell">=MAX → 95</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">=SUM(A1:A10)</div><div class="kv-val">مجموع نطاق من الخلايا</div></div>
+          <div class="kv-item"><div class="kv-key">=AVERAGE(A1:A10)</div><div class="kv-val">المتوسط الحسابي</div></div>
+          <div class="kv-item"><div class="kv-key">=COUNT(A1:A10)</div><div class="kv-val">عد الخلايا التي تحتوي أرقام</div></div>
+          <div class="kv-item"><div class="kv-key">=MAX / =MIN</div><div class="kv-val">أكبر / أصغر قيمة</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">🔀</div><div class="lc-title">دالة IF — الشرط<small>إذا... حدث... وإلا...</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — دالة IF للنجاح والرسوب</div>
+          <div class="excel-ui">
+            <div class="formula-bar"><span class="cell-ref">C2</span><span style="color:var(--muted);font-size:0.8rem">fx</span><div class="formula-input">=IF(B2>=60,"ناجح","راسب")</div></div>
+            <div class="excel-grid">
+              <table class="eg-table">
+                <tr><th></th><th>A</th><th>B — الدرجة</th><th>C — النتيجة</th></tr>
+                <tr><td class="row-num">1</td><td class="header-row">الطالب</td><td class="header-row">الدرجة</td><td class="header-row">النتيجة</td></tr>
+                <tr><td class="row-num">2</td><td>أحمد</td><td>85</td><td style="color:var(--excel);font-weight:700">ناجح ✅</td></tr>
+                <tr><td class="row-num">3</td><td>خالد</td><td>45</td><td style="color:#e05252;font-weight:700">راسب ❌</td></tr>
+                <tr><td class="row-num">4</td><td>سارة</td><td>72</td><td style="color:var(--excel);font-weight:700">ناجح ✅</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="info-box info-excel"><div class="ib-icon">📌</div><p><strong>صيغة IF:</strong> =IF(<span style="color:var(--excel)">الشرط</span>, "<span style="color:#155228">إذا صح</span>", "<span style="color:#e05252">إذا خطأ</span>")</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E5 -->
+<div id="page-e5" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📊 Excel <span>›</span> الدرس الخامس</div>
+    <h1 class="page-title">الرسوم البيانية</h1>
+    <p class="page-subtitle">حوّل أرقامك لرسوم بيانية تحكي قصتها بنفسها</p>
+    <div class="title-line line-excel"></div>
+  </div>
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">📈</div><div class="lc-title">إنشاء رسم بياني بخطوات بسيطة<small>Column, Line, Pie — متى تستخدم كل واحد</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — رسم بياني عمودي للمبيعات</div>
+          <div style="background:#fff;padding:0.7rem">
+            <div style="font-size:0.78rem;font-weight:700;color:#333;text-align:center;margin-bottom:0.5rem">مبيعات الأشهر الستة الأولى</div>
+            <div class="chart-bars" id="chartBars">
+              <div class="bar bar-e" style="height:65%"></div>
+              <div class="bar bar-e" style="height:80%"></div>
+              <div class="bar bar-e" style="height:55%"></div>
+              <div class="bar bar-e" style="height:90%"></div>
+              <div class="bar bar-e" style="height:70%"></div>
+              <div class="bar bar-e" style="height:100%"></div>
+            </div>
+            <div class="chart-labels">
+              <span>يناير</span><span>فبراير</span><span>مارس</span><span>أبريل</span><span>مايو</span><span>يونيو</span>
+            </div>
+            <div class="chart-legend">
+              <div class="cl-item"><div class="cl-dot" style="background:var(--excel)"></div><span>المبيعات الشهرية</span></div>
+            </div>
+          </div>
+        </div>
+        <ol class="steps-ol">
+          <li><span class="sn sn-e">1</span>حدد بياناتك (شامل العناوين)</li>
+          <li><span class="sn sn-e">2</span>إدراج ← مخططات ← اختر النوع المناسب</li>
+          <li><span class="sn sn-e">3</span>انقر على المخطط لتظهر أدوات التصميم</li>
+          <li><span class="sn sn-e">4</span>أضف عنواناً وتسميات للبيانات</li>
+        </ol>
+        <div class="kv-grid">
+          <div class="kv-item"><div class="kv-key">عمودي (Column)</div><div class="kv-val">مقارنة بين فئات</div></div>
+          <div class="kv-item"><div class="kv-key">خطي (Line)</div><div class="kv-val">الاتجاه عبر الزمن</div></div>
+          <div class="kv-item"><div class="kv-key">دائري (Pie)</div><div class="kv-val">النسب المئوية</div></div>
+          <div class="kv-item"><div class="kv-key">شريطي (Bar)</div><div class="kv-val">مقارنة أفقية</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E6 -->
+<div id="page-e6" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📊 Excel <span>›</span> الدرس السادس</div>
+    <h1 class="page-title">الفلترة والترتيب</h1>
+    <p class="page-subtitle">Filter وSort — أسرع طريقة لتحليل البيانات</p>
+    <div class="title-line line-excel"></div>
+  </div>
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">🔍</div><div class="lc-title">AutoFilter — فلترة البيانات تلقائياً<small>عرض ما تريده فقط بنقرة</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="mockup-wrap">
+          <div class="mockup-title">🖼️ مثال — فلترة البيانات</div>
+          <div class="excel-ui">
+            <div class="excel-grid">
+              <table class="eg-table">
+                <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+                <tr><td class="row-num">1</td>
+                  <td class="header-row" style="position:relative">المنطقة <span style="font-size:0.6rem;color:var(--excel)">▼</span></td>
+                  <td class="header-row">المبيعات <span style="font-size:0.6rem;color:var(--excel)">▼</span></td>
+                  <td class="header-row">الحالة <span style="font-size:0.6rem;color:var(--excel)">▼</span></td>
+                </tr>
+                <tr style="opacity:0.3"><td class="row-num">2</td><td>الشمال</td><td>15,000</td><td>مكتمل</td></tr>
+                <tr><td class="row-num">3</td><td style="color:var(--excel);font-weight:700">الجنوب</td><td style="color:var(--excel);font-weight:700">22,000</td><td style="color:var(--excel)">✅ مكتمل</td></tr>
+                <tr style="opacity:0.3"><td class="row-num">4</td><td>الشرق</td><td>9,500</td><td>قيد التنفيذ</td></tr>
+                <tr><td class="row-num">5</td><td style="color:var(--excel);font-weight:700">الجنوب</td><td style="color:var(--excel);font-weight:700">18,700</td><td style="color:var(--excel)">✅ مكتمل</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <ol class="steps-ol">
+          <li><span class="sn sn-e">1</span>انقر على أي خلية في جدول بياناتك</li>
+          <li><span class="sn sn-e">2</span>بيانات ← فلتر (أو <span class="kbd kbd-excel">Ctrl+Shift+L</span>)</li>
+          <li><span class="sn sn-e">3</span>ستظهر أسهم صغيرة في رؤوس الأعمدة — انقر عليها</li>
+          <li><span class="sn sn-e">4</span>اختر القيم التي تريد رؤيتها وانقر موافق</li>
+        </ol>
+        <div class="info-box info-tip"><div class="ib-icon">💡</div><p>لإزالة الفلتر: انقر على السهم ← "مسح الفلتر" أو اضغط <span class="kbd kbd-excel">Ctrl+Shift+L</span> مرة أخرى.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E7 -->
+<div id="page-e7" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📊 Excel <span>›</span> الدرس السابع</div>
+    <h1 class="page-title">الجداول المحورية (Pivot Tables)</h1>
+    <p class="page-subtitle">السلاح السري للمحترفين — تحليل آلاف البيانات بدقيقتين</p>
+    <div class="title-line line-excel"></div>
+  </div>
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">🔄</div><div class="lc-title">ما هو الجدول المحوري؟<small>وكيف تنشئه بخطوات</small></div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <div class="format-demo" style="grid-template-columns:1fr;gap:0.8rem">
+          <div class="fd-before" style="background:var(--bg)">
+            <div class="fd-label">📊 البيانات الخام (500 صف)</div>
+            <table class="eg-table" style="font-size:0.75rem">
+              <tr><th>المنطقة</th><th>المندوب</th><th>المنتج</th><th>المبيعات</th></tr>
+              <tr><td>الرياض</td><td>أحمد</td><td>منتج أ</td><td>5,000</td></tr>
+              <tr><td>جدة</td><td>خالد</td><td>منتج ب</td><td>8,200</td></tr>
+              <tr><td>الرياض</td><td>سارة</td><td>منتج أ</td><td>3,700</td></tr>
+              <tr><td style="color:var(--muted);font-style:italic" colspan="4">... 497 صف آخر</td></tr>
+            </table>
+          </div>
+          <div class="fd-after" style="background:var(--excel-light);border:1px solid var(--excel-mid)">
+            <div class="fd-label">✅ الجدول المحوري — ملخص فوري</div>
+            <table class="eg-table" style="font-size:0.75rem">
+              <tr><th>المنطقة</th><th>إجمالي المبيعات</th><th>النسبة</th></tr>
+              <tr><td style="font-weight:700">الرياض</td><td class="total-cell">125,000</td><td style="color:var(--excel)">42%</td></tr>
+              <tr><td style="font-weight:700">جدة</td><td class="total-cell">98,500</td><td style="color:var(--excel)">33%</td></tr>
+              <tr><td style="font-weight:700">الدمام</td><td class="total-cell">75,200</td><td style="color:var(--excel)">25%</td></tr>
+            </table>
+          </div>
+        </div>
+        <ol class="steps-ol">
+          <li><span class="sn sn-e">1</span>انقر داخل جدول بياناتك</li>
+          <li><span class="sn sn-e">2</span>إدراج ← جدول محوري ← موافق</li>
+          <li><span class="sn sn-e">3</span>اسحب "المنطقة" إلى صناديق <strong>الصفوف</strong></li>
+          <li><span class="sn sn-e">4</span>اسحب "المبيعات" إلى صناديق <strong>القيم</strong></li>
+          <li><span class="sn sn-e">5</span>Excel يحسب كل شيء تلقائياً! ✅</li>
+        </ol>
+        <div class="info-box info-excel"><div class="ib-icon">🏆</div><p>الجداول المحورية هي <strong>أقوى أداة في Excel</strong> — من يتقنها يختصر ساعات عمل في دقائق. استثمر وقتك في تعلّمها.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E8 -->
+<div id="page-e8" class="page">
+  <div class="page-header">
+    <div class="ph-breadcrumb">📊 Excel <span>›</span> اختصارات الاحتراف</div>
+    <h1 class="page-title">⭐ اختصارات Excel للمحترفين</h1>
+    <p class="page-subtitle">تضاعف سرعتك وتبدو محترفاً أمام الجميع</p>
+    <div class="title-line line-excel"></div>
+  </div>
+  <div class="lesson-card open">
+    <div class="lc-header" onclick="toggleLesson(this)">
+      <div class="lc-left"><div class="lc-num num-e">⭐</div><div class="lc-title">أهم 15 اختصار في Excel</div></div>
+      <div class="lc-arrow">▼</div>
+    </div>
+    <div class="lc-body" style="max-height:2000px">
+      <div class="lc-body-inner">
+        <table class="shortcut-table">
+          <tr><th>الاختصار</th><th>الوظيفة</th></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+Z</span></td><td>تراجع</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+S</span></td><td>حفظ</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+C/V/X</span></td><td>نسخ / لصق / قص</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+Home</span></td><td>الانتقال للخلية A1</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+End</span></td><td>آخر خلية بيانات</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+↓↑→←</span></td><td>القفز لآخر بيانات في الاتجاه</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+Shift+L</span></td><td>تفعيل / إلغاء الفلتر</td></tr>
+          <tr><td><span class="kbd kbd-excel">Alt+=</span></td><td>جمع تلقائي SUM</td></tr>
+          <tr><td><span class="kbd kbd-excel">F2</span></td><td>تعديل الخلية الحالية</td></tr>
+          <tr><td><span class="kbd kbd-excel">F4</span></td><td>تثبيت المرجع ($A$1)</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+1</span></td><td>فتح نافذة تنسيق الخلايا</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+T</span></td><td>تحويل البيانات لجدول</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+F</span></td><td>بحث في الأوراق</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+Shift++"</span></td><td>إدراج صف أو عمود جديد</td></tr>
+          <tr><td><span class="kbd kbd-excel">Ctrl+D</span></td><td>نسخ محتوى الخلية العليا للخلية التالية</td></tr>
+        </table>
+        <div class="info-box info-tip"><div class="ib-icon">🏆</div><p><strong>نصيحة أبو يوسف:</strong> احفظ كل يوم 3 اختصارات جديدة وطبّقهم. بعد أسبوع ستصير أسرع بكثير من زملائك!</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0)}
+
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.remove('active','excel-active');
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'")){
+      n.classList.add('active');
+      if(id.startsWith('e'))n.classList.add('excel-active');
+    }
+  });
+  closeSB();
+}
+
+function toggleLesson(hdr){
+  const card=hdr.closest('.lesson-card');
+  const body=card.querySelector('.lc-body');
+  const isOpen=card.classList.contains('open');
+  if(isOpen){
+    card.classList.remove('open');
+    body.style.maxHeight='0';
+  }else{
+    card.classList.add('open');
+    body.style.maxHeight=body.scrollHeight+100+'px';
+  }
+}
+
+function toggleSB(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSB(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// init open cards
+document.querySelectorAll('.lesson-card.open').forEach(card=>{
+  const body=card.querySelector('.lc-body');
+  if(body&&(body.style.maxHeight===''||body.style.maxHeight==='0px'))
+    body.style.maxHeight=body.scrollHeight+100+'px';
+});
+</script>
+</body>
+</html>
